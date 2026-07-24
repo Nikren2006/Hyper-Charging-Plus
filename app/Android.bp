@@ -1,0 +1,3 @@
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/app/Android.mk:system/etc/permissions/Android.mk \
+    $(LOCAL_PATH)/app/AndroidManifest.xml:system/etc/permissions/AndroidManifest.xml

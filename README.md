@@ -2,7 +2,7 @@
 
 Hyper Charging+ is a fast-charging Magisk module that improves how your device manages and sustains charging power using its existing hardware.
 
-It adapts charging current in real time based on battery temperature and charging conditions, with the goal of maintaining stable and consistent fast charging when conditions allow. It also includes a live awareness notification, game bypass charging mode, automatic battery protection, estimated charge time, and critical temperature safety during gaming.
+It adapts charging current in real time based on battery temperature and charging conditions, with the goal of maintaining stable and consistent fast charging when conditions allow. It also includes a live awareness notification, game bypass charging mode, automatic battery protection, estimated charge time, and critical temperature safety during gaming. Each thermal tier can be individually toggled on or off from the companion app.
 
 This module does not unlock hardware limits or replace charging protocols. It works alongside the device's normal charging system.
 
@@ -52,6 +52,17 @@ Hyper Charging+ does not replace or bypass charging protocols.
 - Acts as an active Software-Defined Charging Protocol, delivering smart thermal management, CC/CV safety curves, and peak speeds even if you aren't using the original OEM charger.
 - On devices that support proprietary fast charging, those systems remain in control.
 - On devices without them, the module improves stability within standard charging limits. 
+
+## 🔧 Settings
+
+Thermal tiers are individually togglable from the companion app:
+
+- Install the module via Magisk
+- Open **Hyper Charging+ Settings** from your launcher
+- Each tier shows its temperature range and target current
+- Toggle any tier ON or OFF — changes apply within ~0.6 seconds
+- You can also edit `config/thermal_tiers.cfg` manually: set `TIER_<NAME>_ENABLED=0` to disable a tier
+- Disabled tiers automatically fall back to the next enabled tier in the current direction
 ---
 
 ## 🌡️ Thermal-Aware Charging

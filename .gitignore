@@ -1,0 +1,17 @@
+# Build artifacts
+app/build/
+releases/
+*.apk
+*.zip
+
+# Java build outputs
+*.class
+*.dex
+*.jar
+
+# Keystore
+release.jks
+
+# Temporary files
+*.swp
+*~

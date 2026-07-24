@@ -2,6 +2,18 @@
 
 ---
 
+## Hyper Charging+ v2.1
+
+### Configurable Thermal Tiers + WebView Settings
+- Added per-tier toggle switches accessible from the companion app
+- Settings page loads `webview_settings.html` inside the app WebView
+- Toggle changes are written to `config/thermal_tiers.cfg`
+- Service reads tier enable flags each loop — changes apply within ~0.6s
+- Disabled tiers fall through to the next enabled tier automatically
+- Module structure restructured for easier packaging and building
+
+---
+
 ## Hyper Charging+ v2.0
 
 This update introduces a live awareness notification system, game bypass charging mode, battery protection, deeper thermal control, improved device compatibility, and a series of stability fixes compared to v1.1.

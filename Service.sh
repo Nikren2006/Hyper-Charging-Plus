@@ -41,33 +41,49 @@ BATTERY_CAPACITY_MAH=$((BATTERY_CAPACITY / 1000))
 [ "$BATTERY_CAPACITY_MAH" -lt 1000 ] && BATTERY_CAPACITY_MAH=5000
 echo "$(date '+%H:%M:%S') - Battery capacity detected: ${BATTERY_CAPACITY_MAH}mAh" >> "$LOG_FILE"
 
-ULTRA_LIMIT=369
-COOL_LIMIT=379
-COOL_LOW_LIMIT=389
-NORMAL_LIMIT=399
-NORMAL_LOW_LIMIT=409
-WARM_LOW_LIMIT=419
-WARM_LIGHT_LIMIT=429
-WARM_LIMIT=439
-WARM_HIGH_LIMIT=449
-HOT_LIMIT=459
-VERY_HOT_LIMIT=469
-CRITICAL_LIMIT=479
-RESTORE_LIMIT=460
-VERY_CRITICAL_LIMIT=480
+CFG_FILE="$MODDIR/config/thermal_tiers.cfg"
+[ -f "$CFG_FILE" ] && . "$CFG_FILE"
 
-ULTRA_CURRENT=12650000
-MAX_CURRENT=8650000
-COOL_LOW_CURRENT=7650000
-NORMAL_CURRENT=6650000
-NORMAL_LOW_CURRENT=6150000
-WARM_LOW_CURRENT=4150000
-WARM_LIGHT_CURRENT=3650000
-WARM_CURRENT=3150000
-WARM_HIGH_CURRENT=2650000
-HOT_CURRENT=2150000
-VERY_HOT_CURRENT=1650000
-CRITICAL_CURRENT=1150000
+: "${ULTRA_LIMIT:=369}"
+: "${COOL_LIMIT:=379}"
+: "${COOL_LOW_LIMIT:=389}"
+: "${NORMAL_LIMIT:=399}"
+: "${NORMAL_LOW_LIMIT:=409}"
+: "${WARM_LOW_LIMIT:=419}"
+: "${WARM_LIGHT_LIMIT:=429}"
+: "${WARM_LIMIT:=439}"
+: "${WARM_HIGH_LIMIT:=449}"
+: "${HOT_LIMIT:=459}"
+: "${VERY_HOT_LIMIT:=469}"
+: "${CRITICAL_LIMIT:=479}"
+: "${RESTORE_LIMIT:=460}"
+: "${VERY_CRITICAL_LIMIT:=480}"
+
+: "${ULTRA_CURRENT:=12650000}"
+: "${MAX_CURRENT:=8650000}"
+: "${COOL_LOW_CURRENT:=7650000}"
+: "${NORMAL_CURRENT:=6650000}"
+: "${NORMAL_LOW_CURRENT:=6150000}"
+: "${WARM_LOW_CURRENT:=4150000}"
+: "${WARM_LIGHT_CURRENT:=3650000}"
+: "${WARM_CURRENT:=3150000}"
+: "${WARM_HIGH_CURRENT:=2650000}"
+: "${HOT_CURRENT:=2150000}"
+: "${VERY_HOT_CURRENT:=1650000}"
+: "${CRITICAL_CURRENT:=1150000}"
+
+: "${TIER_ULTRA_ENABLED:=1}"
+: "${TIER_COOL_ENABLED:=1}"
+: "${TIER_COOL_LOW_ENABLED:=1}"
+: "${TIER_NORMAL_ENABLED:=1}"
+: "${TIER_NORMAL_LOW_ENABLED:=1}"
+: "${TIER_WARM_LOW_ENABLED:=1}"
+: "${TIER_WARM_LIGHT_ENABLED:=1}"
+: "${TIER_WARM_ENABLED:=1}"
+: "${TIER_WARM_HIGH_ENABLED:=1}"
+: "${TIER_HOT_ENABLED:=1}"
+: "${TIER_VERY_HOT_ENABLED:=1}"
+: "${TIER_CRITICAL_ENABLED:=1}"
 
 CAP_85_CURRENT=3150000
 CAP_90_CURRENT=2650000
@@ -539,6 +555,9 @@ echo "$(date '+%H:%M:%S') - Charge limit: block=$CHARGE_LIMIT_BLOCK restore=$CHA
 
 while true; do
 
+  [ -f "$CFG_FILE" ] && . "$CFG_FILE"
+  [ -f /sdcard/hypercharge_settings.cfg ] && . /sdcard/hypercharge_settings.cfg
+
   LOG_CHECK_COUNT=$(( LOG_CHECK_COUNT + 1 ))
   if [ "$LOG_CHECK_COUNT" -ge 300 ]; then
     LOG_CHECK_COUNT=0
@@ -900,42 +919,42 @@ USB_OFF_CONFIRM=0
       if [ "$TEMP" -ge "$CRITICAL_LIMIT" ]; then
         TARGET=$CRITICAL_CURRENT
         TIER="CRITICAL"
-      elif [ "$TEMP" -lt "$ULTRA_LIMIT" ]; then
+      elif [ "$TEMP" -lt "$ULTRA_LIMIT" ] && [ "$TIER_ULTRA_ENABLED" = "1" ]; then
         TARGET=$ULTRA_CURRENT
         TIER="ULTRA"
-      elif [ "$TEMP" -lt "$COOL_LIMIT" ]; then
+      elif [ "$TEMP" -lt "$COOL_LIMIT" ] && [ "$TIER_COOL_ENABLED" = "1" ]; then
         TARGET=$MAX_CURRENT
         TIER="COOL"
-      elif [ "$TEMP" -lt "$COOL_LOW_LIMIT" ]; then
+      elif [ "$TEMP" -lt "$COOL_LOW_LIMIT" ] && [ "$TIER_COOL_LOW_ENABLED" = "1" ]; then
         TARGET=$COOL_LOW_CURRENT
         TIER="COOL_LOW"
-      elif [ "$TEMP" -lt "$NORMAL_LIMIT" ]; then
+      elif [ "$TEMP" -lt "$NORMAL_LIMIT" ] && [ "$TIER_NORMAL_ENABLED" = "1" ]; then
         TARGET=$NORMAL_CURRENT
         TIER="NORMAL"
-      elif [ "$TEMP" -lt "$NORMAL_LOW_LIMIT" ]; then
+      elif [ "$TEMP" -lt "$NORMAL_LOW_LIMIT" ] && [ "$TIER_NORMAL_LOW_ENABLED" = "1" ]; then
         TARGET=$NORMAL_LOW_CURRENT
         TIER="NORMAL_LOW"
-      elif [ "$TEMP" -lt "$WARM_LOW_LIMIT" ]; then
+      elif [ "$TEMP" -lt "$WARM_LOW_LIMIT" ] && [ "$TIER_WARM_LOW_ENABLED" = "1" ]; then
         TARGET=$WARM_LOW_CURRENT
         TIER="WARM_LOW"
-      elif [ "$TEMP" -lt "$WARM_LIGHT_LIMIT" ]; then
+      elif [ "$TEMP" -lt "$WARM_LIGHT_LIMIT" ] && [ "$TIER_WARM_LIGHT_ENABLED" = "1" ]; then
         TARGET=$WARM_LIGHT_CURRENT
         TIER="WARM_LIGHT"
-      elif [ "$TEMP" -lt "$WARM_LIMIT" ]; then
+      elif [ "$TEMP" -lt "$WARM_LIMIT" ] && [ "$TIER_WARM_ENABLED" = "1" ]; then
         TARGET=$WARM_CURRENT
         TIER="WARM"
-      elif [ "$TEMP" -lt "$WARM_HIGH_LIMIT" ]; then
+      elif [ "$TEMP" -lt "$WARM_HIGH_LIMIT" ] && [ "$TIER_WARM_HIGH_ENABLED" = "1" ]; then
         TARGET=$WARM_HIGH_CURRENT
         TIER="WARM_HIGH"
-      elif [ "$TEMP" -lt "$HOT_LIMIT" ]; then
+      elif [ "$TEMP" -lt "$HOT_LIMIT" ] && [ "$TIER_HOT_ENABLED" = "1" ]; then
         TARGET=$HOT_CURRENT
         TIER="HOT"
-      elif [ "$TEMP" -lt "$VERY_HOT_LIMIT" ]; then
+      elif [ "$TEMP" -lt "$VERY_HOT_LIMIT" ] && [ "$TIER_VERY_HOT_ENABLED" = "1" ]; then
         TARGET=$VERY_HOT_CURRENT
         TIER="VERY_HOT"
       else
-        TARGET=$CRITICAL_CURRENT
-        TIER="CRITICAL"
+        TARGET=$TRICKLE_CURRENT
+        TIER="TRICKLE"
       fi
 
       if [ "$CAP" -ge 99 ]; then

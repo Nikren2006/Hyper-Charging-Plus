@@ -28,6 +28,7 @@ rm -rf /data/data/com.hypercharge.service 2>/dev/null
 rm -rf /data/user/0/com.hypercharge.service 2>/dev/null
 rm -rf /data/user_de/0/com.hypercharge.service 2>/dev/null
 
+rm -f /sdcard/hypercharge_settings.cfg 2>/dev/null
 cmd notification delete_channel com.hypercharge.service 2>/dev/null
 
 for PID in $(ps -A 2>/dev/null | grep "service.sh" | awk '{print $1}'); do

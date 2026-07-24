@@ -1,14 +1,16 @@
 SKIPUNZIP=0
 REPLACE=""
 
-ui_print " "
-ui_print "╔═════════════════════════════════╗"
-ui_print "║      ⚡ Hyper Charging+ ⚡      ║"
-ui_print "║           Version 2.0           ║"
-ui_print "╚═════════════════════════════════╝"
-ui_print " "
-ui_print "  Author  : Razal (Razal1_1)"
-ui_print "  Version : v2.0"
+UI_PRINT="ui_print"
+$UI_PRINT " "
+$UI_PRINT "╔═════════════════════════════════╗"
+$UI_PRINT "║      ⚡ Hyper Charging+ ⚡      ║"
+$UI_PRINT "║           Version 2.1           ║"
+$UI_PRINT "╚═════════════════════════════════╝"
+$UI_PRINT " "
+$UI_PRINT "  Author  : Razal (Razal1_1)"
+$UI_PRINT "  Version : v2.1"
+$UI_PRINT "  Features: Configurable thermal tiers + WebView settings"
 ui_print " "
 
 ui_print "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
@@ -16,33 +18,35 @@ ui_print "  Initializing charging engine..."
 ui_print "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 sleep 0.3
 
-ui_print " "
-ui_print "  ⚡ Charging Optimizations"
+$UI_PRINT " "
+$UI_PRINT "  ⚡ Charging Optimizations"
 sleep 0.2
-ui_print "  • Temperature based current tuning"
+$UI_PRINT "  • Temperature based current tuning"
 sleep 0.2
-ui_print "  • 12-tier thermal protection system"
+$UI_PRINT "  • 12-tier thermal protection system with per-tier toggles"
 sleep 0.2
-ui_print "  • Ultra current mode below 36.9°C (12.65A)"
+$UI_PRINT "  • Ultra current mode below 36.9°C (12.65A)"
 sleep 0.2
-ui_print "  • Battery % tapering at 85%, 90%, 95%, 99%"
+$UI_PRINT "  • Battery % tapering at 85%, 90%, 95%, 99%"
 sleep 0.2
-ui_print "  • Cool zone: 36.9–40.9°C — 8.65A → 7.65A → 6.65A → 6.15A (gradual step-down)"
+$UI_PRINT "  • Cool zone: 36.9–40.9°C — 8.65A → 7.65A → 6.65A → 6.15A (gradual step-down)"
 sleep 0.2
-ui_print "  • Warm zone: 40.9–44.9°C — 4.15A → 3.65A → 3.15A → 2.65A (0.5A steps)"
+$UI_PRINT "  • Warm zone: 40.9–44.9°C — 4.15A → 3.65A → 3.15A → 2.65A (0.5A steps)"
 sleep 0.2
-ui_print "  • Each thermal tier runs its own dedicated current target"
+$UI_PRINT "  • Each thermal tier runs its own dedicated current target"
 sleep 0.2
-ui_print "  • Emergency cutoff at 48°C"
+$UI_PRINT "  • Emergency cutoff at 48°C"
 sleep 0.2
-ui_print "  • Restores at 46°C — 2°C hysteresis from 48°C cutoff"
+$UI_PRINT "  • Restores at 46°C — 2°C hysteresis from 48°C cutoff"
 sleep 0.2
-ui_print "  • 1.15A cap at 99%, stop after 2 minutes at 100%"
+$UI_PRINT "  • 1.15A cap at 99%, stop after 2 minutes at 100%"
 sleep 0.2
-ui_print "  • Continuous current reassertion every 0.6s — maintains target speed against system overrides"
+$UI_PRINT "  • Continuous current reassertion every 0.6s — maintains target speed against system overrides"
 sleep 0.2
-ui_print "  • Fast charge re-negotiation on every tier transition — immediate response to temperature changes"
-sleep 0.3
+$UI_PRINT "  • Fast charge re-negotiation on every tier transition — immediate response to temperature changes"
+sleep 0.2
+$UI_PRINT "  • WebView settings page with toggle switches for each thermal tier"
+sleep 0.2
 
 ui_print " "
 ui_print "  🎮 Game Bypass Mode"
@@ -138,6 +142,11 @@ sleep 0.2
 ui_print "  ✓ Service script permissions set"
 
 ui_print " "
+ui_print "  ⚙  Thermal tier configuration"
+ui_print "  Edit: config/thermal_tiers.cfg"
+ui_print "  Toggle: TIER_<NAME>_ENABLED=0|1"
+
+ui_print " "
 ui_print "  ⚠ Android 13+ Notice:"
 ui_print "  If notification doesn't appear after reboot"
 ui_print "  Go to Settings > Apps > HyperCharging"
@@ -156,10 +165,11 @@ sleep 0.4
 
 ui_print " "
 ui_print "╔═════════════════════════════════╗"
-ui_print "║  ✓ Hyper Charging+ v2.0 Ready!  ║"
+ui_print "║  ✓ Hyper Charging+ v2.1 Ready!  ║"
 ui_print "╚═════════════════════════════════╝"
 ui_print " "
 ui_print "  ⚡ Reboot to activate all features"
 ui_print "  📊 Notification appears after boot"
 ui_print "  🎮 Add  or Remove games via game_list.sh"
+ui_print "  🔧 Manage thermal tiers via Hyper Charging+ app"
 ui_print " "
