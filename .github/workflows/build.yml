@@ -1,0 +1,49 @@
+name: Build Magisk Module
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build module zip
+        run: |
+          VERSION=$(grep '^version=' Module.prop | cut -d= -f2)
+          CODE=$(grep '^versionCode=' Module.prop | cut -d= -f2)
+          ZIP_NAME="HyperCharging+_v${VERSION}_code${CODE}.zip"
+          sudo apt-get update -qq && sudo apt-get install -y -qq zip
+          zip -r "$ZIP_NAME" . \
+            -x ".git/*" \
+            -x ".github/*" \
+            -x "*.zip" \
+            -x ".gitignore"
+          echo "Created $ZIP_NAME"
+          ls -la "$ZIP_NAME"
+          echo "ZIP_NAME=$ZIP_NAME" >> "$GITHUB_OUTPUT"
+        id: zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.zip.outputs.ZIP_NAME }}
+          path: ${{ steps.zip.outputs.ZIP_NAME }}
+
+      - name: Create release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v1
+        with:
+          files: ${{ steps.zip.outputs.ZIP_NAME }}
+          body_path: changelog.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
